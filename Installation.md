@@ -1,0 +1,109 @@
+There are 3 ways to install Currencyinfo depending on your needs:
+
+- [**Docker**](#docker): This is the recommend and supported way for self-hosting Currencyinfo.
+- [**From source**](#from-source): If you are developing Currencyinfo or need to run on a platform that isn't support by the official Docker Images.
+- **Development setup**: Using docker image for development, see [Contributing Guide](CONTRIBUTING.md) for details.
+
+## Docker
+
+Docker is the recommended way to run Currencyinfo.
+
+### Configuration
+
+Using [this sample file](./config.default.jsonc) as a reference create a `config.jsonc` file to contain configuration for your app.
+
+#### Docker Compose
+
+It is recommended to use Docker Compose to manage the various docker containers, if your MongoDB and Redis are running in the cloud then you may skip this step and run the single Currencyinfo docker container directly.
+
+1. Install [Docker Compose](https://docs.docker.com/compose/install/)
+2. Optionally, you can create `docker-compose.override.yml` file to set custom port or restart policy:
+
+```yaml
+services:
+  app:
+    restart: no
+    ports:
+      - '8080:8080'
+```
+
+### Running
+
+Make sure you are in the same directory as `docker-compose.yml` and start Currencyinfo with the following command:
+
+```
+sudo docker compose -f docker-compose.production.yaml -d up
+```
+
+If you have an override file for additional production settings:
+
+```
+sudo docker compose -f docker-compose.production.yaml -f docker-compose.production.yaml -d up
+```
+
+## From source
+
+If you would like to build on a platform that is not officially supported then from source is the way to go. 
+
+### Dependencies
+
+Install the following dependencies:
+
+- [**Node.js**](https://nodejs.org/en/download) (_v20 LTS preffered_)
+- [**pnpm**](https://pnpm.io/installation) 
+- [**MongoDB**](https://www.mongodb.com/docs/manual/installation/)
+- [**Redis**](https://redis.io/docs/install/install-redis/)
+
+### Download
+
+Clone the source code with the following command or download directly from [GitHub](https://github.com/adamant-im/currencyinfo):
+
+```
+git clone https://github.com/Adamant-im/currencyinfo.git
+```
+
+### Configuration
+
+Using [this sample file](./config.default.jsonc) as a reference create a `config.jsonc` file to contain configuration for your app:
+
+```
+cp config.default.jsonc config.jsonc
+```
+
+Add the configuration variables to your config file for your port, MongoDB database and Redis hosts, e.g.:
+
+```json5
+{
+  // ...
+  "server": {
+    "port": 36661,
+    "mongodb": {
+      "port": 27017,
+      "host": "127.0.0.1"
+    },
+    "redis": {
+      "port": 6379,
+      "host": "localhost"
+    }
+  },
+  // ...
+}
+```
+
+### Installation
+
+Install the required application dependencies:
+
+```
+pnpm install
+```
+
+### Running
+
+You’re ready to start the app:
+
+```
+pnpm run start:prod
+```
+
+Check the output carefully for errors such as connecting to your database or redis instance.
