@@ -32,13 +32,13 @@ services:
 Make sure you are in the same directory as `docker-compose.yml` and start Currencyinfo with the following command:
 
 ```
-sudo docker compose -f docker-compose.production.yaml -d up
+docker compose -f docker-compose.production.yaml -d up
 ```
 
 If you have an override file for additional production settings:
 
 ```
-sudo docker compose -f docker-compose.production.yaml -f docker-compose.production.yaml -d up
+docker compose -f docker-compose.production.yaml -f docker-compose.production.yaml -d up
 ```
 
 ## From source
