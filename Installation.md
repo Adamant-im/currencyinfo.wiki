@@ -14,7 +14,7 @@ Using [this sample file](./config.default.jsonc) as a reference create a `config
 
 #### Docker Compose
 
-It is recommended to use Docker Compose to manage the various docker containers, if your MongoDB and Redis are running in the cloud then you may skip this step and run the single Currencyinfo docker container directly.
+It is recommended to use Docker Compose to manage the various docker containers, if your MongoDB is running in the cloud then you may skip this step and run the single Currencyinfo docker container directly.
 
 1. Install [Docker Compose](https://docs.docker.com/compose/install/)
 2. Optionally, you can create `docker-compose.override.yml` file to set custom port or restart policy:
@@ -52,7 +52,6 @@ Install the following dependencies:
 - [**Node.js**](https://nodejs.org/en/download) (_v20 LTS preffered_)
 - [**pnpm**](https://pnpm.io/installation) 
 - [**MongoDB**](https://www.mongodb.com/docs/manual/installation/)
-- [**Redis**](https://redis.io/docs/install/install-redis/)
 
 ### Download
 
@@ -70,7 +69,7 @@ Using [this sample file](./config.default.jsonc) as a reference create a `config
 cp config.default.jsonc config.jsonc
 ```
 
-Add the configuration variables to your config file for your port, MongoDB database and Redis hosts, e.g.:
+Add the configuration variables to your config file for your port, MongoDB database host, e.g.:
 
 ```json5
 {
@@ -80,10 +79,6 @@ Add the configuration variables to your config file for your port, MongoDB datab
     "mongodb": {
       "port": 27017,
       "host": "127.0.0.1"
-    },
-    "redis": {
-      "port": 6379,
-      "host": "localhost"
     }
   },
   // ...
@@ -106,4 +101,4 @@ You’re ready to start the app:
 pnpm run start:prod
 ```
 
-Check the output carefully for errors such as connecting to your database or redis instance.
+Check the output carefully for errors such as connecting to your database.
