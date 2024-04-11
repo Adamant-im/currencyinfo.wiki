@@ -10,7 +10,7 @@ Docker is the recommended way to run Currencyinfo.
 
 ### Configuration
 
-Using [this sample file](./config.default.jsonc) as a reference create a `config.jsonc` file to contain configuration for your app.
+Using [this sample file](https://github.com/Adamant-im/currencyinfo/blob/master/config.default.jsonc) as a reference create a `config.jsonc` file to contain configuration for your app.
 
 #### Docker Compose
 
@@ -32,7 +32,7 @@ services:
 Make sure you are in the same directory as `docker-compose.yml` and start Currencyinfo with the following command:
 
 ```
-docker compose -f docker-compose.production.yaml -d up
+docker compose -f docker-compose.prod.yaml -d up
 ```
 
 If you have an override file for additional production settings:
@@ -63,7 +63,7 @@ git clone https://github.com/Adamant-im/currencyinfo.git
 
 ### Configuration
 
-Using [this sample file](./config.default.jsonc) as a reference create a `config.jsonc` file to contain configuration for your app:
+Using [this sample file](https://github.com/Adamant-im/currencyinfo/blob/master/config.default.jsonc) as a reference create a `config.jsonc` file to contain configuration for your app:
 
 ```
 cp config.default.jsonc config.jsonc
