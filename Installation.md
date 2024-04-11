@@ -38,7 +38,7 @@ docker compose -f docker-compose.production.yaml -d up
 If you have an override file for additional production settings:
 
 ```
-docker compose -f docker-compose.production.yaml -f docker-compose.production.yaml -d up
+docker compose -f docker-compose.prod.yaml -f docker-compose.override.yaml -d up
 ```
 
 ## From source
