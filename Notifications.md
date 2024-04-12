@@ -1,9 +1,7 @@
 Currencyinfo can be optionally configured to send notifications for different platforms, find details on them within this section.
 
-<h1></h1>
+<h2>ADAMANT</h2>
 
-[**ADAMANT**](./ADAMANT)
+<h2>Slack</h2>
 
-[**Slack**](./Slack)
-
-[**Discord**](./Discord)
+<h2>Discord</h2>
