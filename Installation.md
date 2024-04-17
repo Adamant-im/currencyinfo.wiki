@@ -41,7 +41,7 @@ Once the image is built, you can start Currencyinfo:
 docker compose -f docker-compose.prod.yaml up
 ```
 
-> ::Note::
+> [!NOTE]
 > If you have an override file for additional production settings, add `-f docker-compose.override.yaml` after `-f docker-compose.prod.yaml`:
 
 ## From source
