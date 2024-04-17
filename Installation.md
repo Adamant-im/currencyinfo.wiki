@@ -42,7 +42,7 @@ docker compose -f docker-compose.prod.yaml up
 ```
 
 > [!NOTE]
-> If you have an override file for additional production settings, add `-f docker-compose.override.yaml` after `-f docker-compose.prod.yaml`:
+> If you have an override file for additional production settings, add `-f docker-compose.override.yaml` after `-f docker-compose.prod.yaml`.
 
 ## From source
 
