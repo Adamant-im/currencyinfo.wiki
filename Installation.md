@@ -85,12 +85,18 @@ Add the configuration variables to your config file for your port, MongoDB datab
 }
 ```
 
-### Installation
+### Building
 
 Install the required application dependencies:
 
 ```
 pnpm install
+```
+
+Compile the application:
+
+```
+pnpm run build
 ```
 
 ### Running
