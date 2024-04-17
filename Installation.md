@@ -29,17 +29,20 @@ services:
 
 ### Running
 
-Make sure you are in the same directory as `docker-compose.yml` and start Currencyinfo with the following command:
+Make sure you are in the same directory as `docker-compose.yml` and build Currencyinfo with the following command:
 
 ```
-docker compose -f docker-compose.prod.yaml -d up
+docker compose -f docker-compose.prod.yaml build
 ```
 
-If you have an override file for additional production settings:
+Once the image is built, you can start Currencyinfo:
 
 ```
-docker compose -f docker-compose.prod.yaml -f docker-compose.override.yaml -d up
+docker compose -f docker-compose.prod.yaml up
 ```
+
+> ::Note::
+> If you have an override file for additional production settings, add `-f docker-compose.override.yaml` after `-f docker-compose.prod.yaml`:
 
 ## From source
 
