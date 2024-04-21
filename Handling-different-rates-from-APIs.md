@@ -47,7 +47,7 @@ In cases of significant data differences, Currencyinfo selects accurate rates us
 
 ### Weighted Sources
 
-In Currencyinfo, weights play a crucial role in determining the most appropriate group of cryptocurrency rates to consider to have "right rates". Each rate source is assigned a weight, which influences the selection of the group that best represents the accurate rate for a given pair.
+In Currencyinfo, weights play a crucial role in determining the most appropriate group of rates to consider to have "right rates". Each rate source is assigned a weight, which influences the selection of the group that best represents the accurate rate for a given pair.
 
 For example, if we set higher weight for CurrencyApi, then Currencyinfo will prioritize groups containing its rates over others:
 
