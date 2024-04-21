@@ -1,3 +1,17 @@
+- **Breaking Down Rates into Groups**
+
+  The app begins by categorizing the received rates into distinct groups, ensuring that the difference between the lowest and highest values (rates) within each group does not exceed the specified `rateDifferencePercentThreshold`. This helps identify rates that are within an acceptable range of deviation.
+
+  Note that the same rates from the same source can be present in multiple groups simultaneously.
+ 
+- **Choosing Authoritative Group**
+
+  Following the grouping process, the app uses the `groupPercentage` parameter to determine the most authoritative group. To be considered authoritative, a group must have a higher weight than any other group by at least the specified percentage. This process ensures that the selected group is the one in which rates from sources are either more weighted or significantly outnumber those in other groups, thereby enhancing the reliability of the chosen group.
+
+- **Calculating the Final Rate**
+
+  Once the authoritative group is determined, the app applies the selected strategy (such as averaging, selecting the minimum, or choosing the maximum rate) exclusively to the rates within that group.
+
 
 ```mermaid
 
@@ -29,17 +43,3 @@
       class Group1 red
 ```
 
-
-- **Breaking Down Rates into Groups**
-
-  The app begins by categorizing the received rates into distinct groups, ensuring that the difference between the lowest and highest values (rates) within each group does not exceed the specified `rateDifferencePercentThreshold`. This helps identify rates that are within an acceptable range of deviation.
-
-  Note that the same rates from the same source can be present in multiple groups simultaneously.
- 
-- **Choosing Authoritative Group**
-
-  Following the grouping process, the app uses the `groupPercentage` parameter to determine the most authoritative group. To be considered authoritative, a group must have a higher weight than any other group by at least the specified percentage. This process ensures that the selected group is the one in which rates from sources are either more weighted or significantly outnumber those in other groups, thereby enhancing the reliability of the chosen group.
-
-- **Calculating the Final Rate**
-
-  Once the authoritative group is determined, the app applies the selected strategy (such as averaging, selecting the minimum, or choosing the maximum rate) exclusively to the rates within that group.
