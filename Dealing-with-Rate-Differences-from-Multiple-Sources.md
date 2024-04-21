@@ -1,20 +1,20 @@
 In cases of significant data differences, Currencyinfo selects accurate rates using the following algorithm:
 
-**Breaking Down Rates into Groups**
+#### Breaking Down Rates into Groups
 
   The app begins by categorizing the received rates into distinct groups, ensuring that the difference between the lowest and highest values (rates) within each group does not exceed the specified `rateDifferencePercentThreshold`. This helps identify rates that are within an acceptable range of deviation.
 
 > [!NOTE]
 > The same rates from the same source can be present in multiple groups simultaneously.
  
-**Choosing Authoritative Group**
+#### Choosing Authoritative Group
 
   Following the grouping process, Currencyinfo uses the `groupPercentage` parameter to determine the most authoritative group. To be considered authoritative, a group must have a higher weight than any other group by at least the specified percentage. This process ensures that the selected group is the one in which rates from sources are either more weighted or significantly outnumber those in other groups, thereby enhancing the reliability of the chosen group.
 
 > [!TIP]
 > If you want Currencyinfo to notify you about **any** singnificant changes, set `groupPercentage` to `100`.
 
-**Calculating the Final Rate**
+#### Calculating the Final Rate
 
   Once the authoritative group is determined, Currencyinfo applies the selected strategy (such as `avg`, `min`, or `max`) exclusively to the rates within that group.
 
