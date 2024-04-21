@@ -40,7 +40,7 @@ Let's break down some of the cases you might consider:
   }
   ```
 
-  Using a 1% threshold is going to lead to saving rates that are extremely close to each other, e.g., `0.2` and `0.21`
+  Using a 10% threshold is going to lead to saving rates that are extremely close to each other, e.g., `0.2` and `0.21`
 
 - **I trust CryptoCompare above all others.**
 
