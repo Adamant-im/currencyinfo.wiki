@@ -1,82 +1,45 @@
-Imagine you've got the following rates from different API sources for the ADM/USD pair:
 
 ```mermaid
-flowchart TD
-    C((ADM/USD))
-    C -->|Coinmarketcap| D[0.02984]
-    C -->|CryptoCompare| E[0.00067]
-    C -->|Coingecko| F[0.02517]
-    
-    classDef green fill:#9EE09E,stroke:#4CAF50,color:#000000
-    classDef red fill:#FFCDD2,stroke:#F44336,color:#000000
 
-    class D,E,F green
-    class E red
+  flowchart TD
+      C((ADM/USD))
+      C -->|Coinmarketcap: Weight 50| D[0.02] --> Group2
+      C -->|Coingecko: Weight 10| F[0.025] --> Group2
+      C -->|CryptoCompare: Weight 20| E[0.03] --> Group1
+
+      F --> Group1
+
+      subgraph Group2[0.02-0.025: Weight 60]
+      G[0.02]
+      H[0.025]
+      end
+
+      subgraph Group1[0.025-0.03: Weight 30]
+      K[0.025]
+      L[0.03]
+      end
+
+      G --> R(avg: 0.225)
+      H --> R
+
+      classDef green fill:#9EE09E,stroke:#4CAF50,color:#000000
+      classDef red fill:#FFCDD2,stroke:#F44336,color:#000000
+
+      class Group2 green
+      class Group1 red
 ```
 
-Notice the significant discrepancy in rates, particularly with the CryptoCompare source reporting substantially lower than others. How your application behaves will depend on its configuration and your expectations.
 
-Let's break down some of the cases you might consider:
+- **Breaking Down Rates into Groups**
 
-- **Most of the sources say it's `~0.2`, so the service should return `~0.2`!**
+  The app begins by categorizing the received rates into distinct groups, ensuring that the difference between the lowest and highest values (rates) within each group does not exceed the specified `rateDifferencePercentThreshold`. This helps identify rates that are within an acceptable range of deviation.
 
-  If you'd like to save rates that align with most of the sources, you may want to set `groupPercentage` to 51% or higher:
+  Note that the same rates from the same source can be present in multiple groups simultaneously.
+ 
+- **Choosing Authoritative Group**
 
-  ```json
-  {
-    "groupPercentage": 51
-  }
-  ```
+  Following the grouping process, the app uses the `groupPercentage` parameter to determine the most authoritative group. To be considered authoritative, a group must have a higher weight than any other group by at least the specified percentage. This process ensures that the selected group is the one in which rates from sources are either more weighted or significantly outnumber those in other groups, thereby enhancing the reliability of the chosen group.
 
-  In case of an equal distribution in weights for each source, this will lead to considering the right rate as the group with more than half of the sources.
+- **Calculating the Final Rate**
 
-- **I don't want to save any rate because `0.02984` and `0.02517` are too big of a difference...**
-
-  f you believe that you need to lower the percentage difference in which the rates will be considered as close, you can set a lower threshold:
-
-  ```json
-  {
-    "rateDifferencePercentThreshold": 10
-  }
-  ```
-
-  Using a 10% threshold is going to lead to saving rates that are extremely close to each other, e.g., `0.2` and `0.21`
-
-- **I trust CryptoCompare above all others.**
-
-  When you value one of the sources much higher than others, you can set a higher weight to it:
-
-  ```json
-  {
-    "cryptocompare": {
-      "weight": 50
-    },
-    "coinmarketcap": {
-      "weight": 10
-    },
-    "coingecko": {
-      "weight": 10
-    }
-  }
-  ```
-
-  As you set a x5 weight to CryptoCompare, you will get rates only from it _when available_.
-
-### Strategy
-
-So, you decided to take rate either from Coinmarketcap or Coingecko. But which one? You can set `strategy` in the config to one of the following values:
-
-- `min` - choose the lowest rate from the group (`0.02517` - Coingecko)
-- `max` - choose the highest rate from the group (`0.02984` - Coinmarketcap)
-- `avg` - calculate average rate from the group (`0.027505`)
-- `priority` - take the source with higher priority in the config. E.g., to prefer Coingecko over Coinmarketcap:
-  
-   ```json
-   {
-     "priority": [
-       "Coingecko",
-       "Coinmarketcap"
-     ]
-   }
-   ```
-- `weight` - save the rate for the source with highest `weight`
+  Once the authoritative group is determined, the app applies the selected strategy (such as averaging, selecting the minimum, or choosing the maximum rate) exclusively to the rates within that group.
