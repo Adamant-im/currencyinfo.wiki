@@ -10,9 +10,11 @@ In cases of significant data differences, Currencyinfo selects accurate rates us
 
   Following the grouping process, Currencyinfo uses the `groupPercentage` parameter to determine the most authoritative group. To be considered authoritative, a group must have a higher weight than any other group by at least the specified percentage. This process ensures that the selected group is the one in which rates from sources are either more weighted or significantly outnumber those in other groups, thereby enhancing the reliability of the chosen group.
 
+  If you want Currencyinfo to notify you about **any** singnificant changes, set `groupPercentage` to `100`.
+
 - **Calculating the Final Rate**
 
-  Once the authoritative group is determined, Currencyinfo applies the selected strategy (such as averaging, selecting the minimum, or choosing the maximum rate) exclusively to the rates within that group.
+  Once the authoritative group is determined, Currencyinfo applies the selected strategy (such as `avg`, `min`, or `max`) exclusively to the rates within that group.
 
 ```mermaid
   flowchart TD
@@ -33,7 +35,7 @@ In cases of significant data differences, Currencyinfo selects accurate rates us
     L[0.03]
     end
 
-    G --> R(avg: 0.225)
+    G --> R(avg: 0.0225)
     H --> R
 
     classDef green fill:#9EE09E,stroke:#4CAF50,color:#000000
@@ -43,3 +45,44 @@ In cases of significant data differences, Currencyinfo selects accurate rates us
     class Group1 red
 ```
 
+### Weighted Sources
+
+In Currencyinfo, weights play a crucial role in determining the most appropriate group of cryptocurrency rates to consider to have "right rates". Each rate source is assigned a weight, which influences the selection of the group that best represents the accurate rate for a given pair.
+
+For example, if we set higher weight for CurrencyApi, then Currencyinfo will prioritize groups containing its rates over others:
+
+```json5
+{
+  "currency_api": {
+    // ...
+    "weight": 20
+  }
+}
+```
+
+If you wish to select rates within the authoritative group based on their "weight", you can specify the strategy as follows:
+
+```json5
+{
+  "strategy": "weight"
+  // ...
+}
+```
+
+### Prioritized Sources
+
+If you want to use weights only for choosing the authoritative group and have a list of prioritized sources independently through `priorities`## , you can use the `priority` strategy
+
+```json5
+{
+  "strategy": "priority",
+  "priorities": [
+    "CurrencyApi",
+    "ExchangeRateHost",
+    "MOEX",
+    "Coinmarketcap",
+    "CryptoCompare",
+    "Coingecko"
+  ]
+}
+``` 
