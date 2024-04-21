@@ -11,7 +11,7 @@ In cases of significant data differences, Currencyinfo selects accurate rates us
 
   Following the grouping process, Currencyinfo uses the `groupPercentage` parameter to determine the most authoritative group. To be considered authoritative, a group must have a higher weight than any other group by at least the specified percentage. This process ensures that the selected group is the one in which rates from sources are either more weighted or significantly outnumber those in other groups, thereby enhancing the reliability of the chosen group.
 
-> [!WARNING]
+> [!TIP]
 > If you want Currencyinfo to notify you about **any** singnificant changes, set `groupPercentage` to `100`.
 
 **Calculating the Final Rate**
