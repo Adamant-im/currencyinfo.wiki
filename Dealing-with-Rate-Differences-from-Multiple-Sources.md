@@ -16,6 +16,8 @@ In cases of significant data differences, Currencyinfo selects accurate rates us
 
   Once the authoritative group is determined, Currencyinfo applies the selected strategy (such as `avg`, `min`, or `max`) exclusively to the rates within that group.
 
+Example with custom weights and `avg` strategy:
+
 ```mermaid
   flowchart TD
     C((ADM/USD))
