@@ -71,7 +71,7 @@ If you wish to select rates within the authoritative group based on their "weigh
 
 ### Prioritized Sources
 
-If you want to use weights only for choosing the authoritative group and have a list of prioritized sources independently through `priorities`## , you can use the `priority` strategy
+If you want to use weights only for choosing the authoritative group and have a list of prioritized sources independently through `priorities`, you can use the `priority` strategy:
 
 ```json5
 {
