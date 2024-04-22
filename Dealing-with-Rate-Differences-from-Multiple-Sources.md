@@ -9,6 +9,34 @@ In cases of significant data differences, Currencyinfo selects accurate rates us
 > [!NOTE]
 > The same rates from the same source can be present in multiple groups simultaneously.
  
+```mermaid
+flowchart TD
+    R2[0.025] --> Group2
+    R1[0.02] --> Group2
+    R3[0.03] --> Group1
+    R4[0.031] --> Group1
+    R5[0.04] --> Group3
+    R6[0.044] --> Group3
+    R7[0.05] --> Group3
+
+    R2 --> Group1
+
+    subgraph Group2["0.02-0.025"]
+    end
+
+    subgraph Group1["0.025-0.031"]
+    end
+
+    subgraph Group3["0.04-0.05"]
+    end
+
+    classDef green fill:#9EE09E,stroke:#4CAF50,color:#000000
+    classDef red fill:#FFCDD2,stroke:#F44336,color:#000000
+
+    class Group2,Group1,Group3 green
+
+```
+
 #### Choosing Authoritative Group
 
   Following the grouping process, Currencyinfo uses the `groupPercentage` parameter to determine the most authoritative group. To be considered authoritative, a group must have a higher weight than any other group by at least the specified percentage. This process ensures that the selected group is the one in which rates from sources are either more weighted or significantly outnumber those in other groups, thereby enhancing the reliability of the chosen group.
