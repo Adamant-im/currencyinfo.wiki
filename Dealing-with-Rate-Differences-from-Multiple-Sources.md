@@ -51,12 +51,12 @@ Example with custom weights and `avg` strategy:
 
 ### Weighted Sources
 
-In Currencyinfo, weights play a crucial role in determining the most appropriate group of rates to consider to have "right rates". Each rate source is assigned a weight, which influences the selection of the group that best represents the accurate rate for a given pair.
+In Currencyinfo, weights play a crucial role in determining the most appropriate group of rates to consider to have accurate rates. Each rate source is assigned a weight, which influences the selection of the group that best represents the accurate rate for a given pair.
 
 For example, if we set higher weight for CurrencyApi, then Currencyinfo will prioritize groups containing its rates over others:
 
 ```json5
-{
+{ // config.jsonc
   "currency_api": {
     // ...
     "weight": 20
@@ -67,7 +67,7 @@ For example, if we set higher weight for CurrencyApi, then Currencyinfo will pri
 If you wish to select rates within the authoritative group based on their "weight", you can specify the strategy as follows:
 
 ```json5
-{
+{ // config.jsonc
   "strategy": "weight"
   // ...
 }
@@ -78,7 +78,7 @@ If you wish to select rates within the authoritative group based on their "weigh
 If you want to use weights only for choosing the authoritative group and have a list of prioritized sources independently through `priorities`, you can use the `priority` strategy:
 
 ```json5
-{
+{ // config.jsonc
   "strategy": "priority",
   "priorities": [
     "CurrencyApi",
@@ -89,4 +89,14 @@ If you want to use weights only for choosing the authoritative group and have a 
     "Coingecko"
   ]
 }
-``` 
+```
+
+### Minimum number of sources
+
+To avoid situations where there are too few sources to determine the accuracy of the rate, specify `minSources` in your settings. E.g., if you don't want a pair to be saved unless it has been fetched from at least 3 different sources and does not significantly differ between them:
+
+```json5
+{
+  "minSources": 3,
+}
+```
