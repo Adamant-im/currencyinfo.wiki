@@ -5,6 +5,7 @@
 Configuration
 
 - [Notifications](./Notifications)
+- [Dealing with Rate Differences from Multiple Sources](./Dealing-with-Rate-Differences-from-Multiple-Sources)
 
 <h1></h1>
 
