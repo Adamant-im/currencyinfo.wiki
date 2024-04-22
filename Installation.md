@@ -2,7 +2,7 @@ There are 3 ways to install Currencyinfo depending on your needs:
 
 - [**Docker**](#docker): This is the recommend and supported way for self-hosting Currencyinfo.
 - [**From source**](#from-source): If you are developing Currencyinfo or need to run on a platform that isn't support by the official Docker Images.
-- **Development setup**: Using docker image for development, see [Contributing Guide](CONTRIBUTING.md) for details.
+- **Development setup**: Using docker image for development, see [Contributing Guide](https://github.com/Adamant-im/currencyinfo/blob/master/.github/CONTRIBUTING.md) for details.
 
 ## Docker
 
