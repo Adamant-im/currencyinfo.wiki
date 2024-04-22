@@ -1,3 +1,5 @@
+## Algorithm
+
 In cases of significant data differences, Currencyinfo selects accurate rates using the following algorithm:
 
 #### Breaking Down Rates into Groups
@@ -49,6 +51,8 @@ Example with custom weights and `avg` strategy:
     class Group1 red
 ```
 
+## Configuration
+
 ### Weighted Sources
 
 In Currencyinfo, weights play a crucial role in determining the most appropriate group of rates to consider to have accurate rates. Each rate source is assigned a weight, which influences the selection of the group that best represents the accurate rate for a given pair.
@@ -87,7 +91,8 @@ If you want to use weights only for choosing the authoritative group and have a 
     "Coinmarketcap",
     "CryptoCompare",
     "Coingecko"
-  ]
+  ],
+  // ...
 }
 ```
 
@@ -96,7 +101,21 @@ If you want to use weights only for choosing the authoritative group and have a 
 To avoid situations where there are too few sources to determine the accuracy of the rate, specify `minSources` in your settings. E.g., if you don't want a pair to be saved unless it has been fetched from at least 3 different sources and does not significantly differ between them:
 
 ```json5
-{
+{ // config.jsonc
   "minSources": 3,
+  // ...
 }
 ```
+
+### Merge strategy
+
+When multiple sources return different but close rates, we still have to decide which one to save. You can set `strategy` to one of the options to determinate merge strategy:
+
+| Option     | Description                                                            |
+|------------|------------------------------------------------------------------------|
+| `avg`      | Saves the _average_ price from all the available sources.                |
+| `min`      | Saves the _minimal_ price from the available sources.                    |
+| `max`      | Opposite to `min`. Saves the _maximum_ price from the available sources. |
+| `priority` | Saves the price from higher source in the `priorities` list.           |
+| `weight`   | Saves the price from the source with highest `weight` value.           |
+
