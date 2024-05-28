@@ -1,3 +1,6 @@
+> [!TIP]
+> See the [Migration Guide](../Home#migration-from-v3) if you are migrating from the Info Service v3 for a rapid start.
+
 There are 3 ways to install Currencyinfo depending on your needs:
 
 - [**Docker**](#docker): This is the recommend and supported way for self-hosting Currencyinfo.
