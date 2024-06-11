@@ -57,7 +57,7 @@ The example illustrates how prices are divided based on the `rateDifferencePerce
 
 After identifying significant price changes, you need to determine if the differing sources are important. For example, if you have 100 sources and one gives false or outdated data, you would usually ignore that source, even if its price differs significantly. This example results in two groups: one with 99 reliable sources and one with the single wrong source, making the first group represent 99% of the sources.
 
-The `groupPercentage` parameter sets the percentage of sources needed in a group to consider it trustworthy. For instance, if you set `groupPercentage` to 90%, the group must include at least 90% of the sources in order to save the rate.
+The `groupPercentage` parameter sets the percentage of sources needed in a group to consider it trustworthy. For instance, if you set `groupPercentage` to 90%, the group must include at least 90% of the available sources in order to save the rate.
 
 > [!TIP]
 > If you want Currencyinfo to notify you about _any_ singnificant changes, set `groupPercentage` to `100`.
