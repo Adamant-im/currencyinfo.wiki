@@ -6,7 +6,7 @@ In cases of significant data differences, Currencyinfo selects accurate rates us
 
 The app begins with searching for significant price differences but doesn't immediately block a rate if such differences are found, allowing for alternative handling, such as accepting a rate if 90% of sources agree on it. Instead, the app defines boundaries by creating groups of prices, with the `rateDifferencePercentThreshold` setting the acceptable range of _percentage difference_ between the lowest and highest prices within each group.
 
-For example, you can edit your config file as follows to set the threshold to 30%:
+You can edit your config file as follows to set the threshold to 30%:
 
 ```json5
 { // config.jsonc
