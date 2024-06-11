@@ -4,9 +4,18 @@ In cases of significant data differences, Currencyinfo selects accurate rates us
 
 #### Breaking Down Rates into Groups
 
-The app begins with searching for significant price differences but doesn't immediately block a rate if such differences are found, allowing for alternative handling, such as accepting a rate if 90% of sources agree on it. Instead, the app defines boundaries by creating groups of prices, with the `rateDifferencePercentThreshold` setting the acceptable range of **percentage** difference between the lowest and highest prices within each group.
+The app begins with searching for significant price differences but doesn't immediately block a rate if such differences are found, allowing for alternative handling, such as accepting a rate if 90% of sources agree on it. Instead, the app defines boundaries by creating groups of prices, with the `rateDifferencePercentThreshold` setting the acceptable range of _percentage difference_ between the lowest and highest prices within each group.
 
-For better understanding, let's take a look at the example where we get the made up rate prices from 7 different sources with `rateDifferencePercentThreshold` set to 25% (default value):
+For example, you can edit your config file as follows to set the threshold to 30%:
+
+```json5
+{ // config.jsonc
+  "rateDifferencePercentThreshold": 30,
+  // ...
+}
+```
+
+For better understanding, take a look at the example where we get the made up rate prices from 7 different sources with `rateDifferencePercentThreshold` set to 25% (default value):
 
 ```mermaid
 flowchart TD
@@ -50,10 +59,68 @@ After identifying significant price changes, you need to determine if the differ
 
 The `groupPercentage` parameter sets the percentage of sources needed in a group to consider it trustworthy. For instance, if you set `groupPercentage` to 90%, the group must include at least 90% of the sources in order to save the rate.
 
-You can also use _weights_ to prioritize certain sources over others. A weight is a relative value that shows how much influence a source has. For example, if you have 4 sources with weights `20`, `10`, `10`, and `10`, the first source counts as much as two sources. In another example, if 9 out of 10 sources have a weight of `100` and the last source has a weight of `1`, the last source won't affect the trustworthy group selection with groupPercentage set to 90%, but it will still be included in the group and participate in calculating the final rate.
-
 > [!TIP]
-> If you want Currencyinfo to notify you about **any** singnificant changes, set `groupPercentage` to `100`.
+> If you want Currencyinfo to notify you about _any_ singnificant changes, set `groupPercentage` to `100`.
+
+You can also use **_weights_** to prioritize certain sources over others. A weight is a relative value that shows how much influence a source has. For example, if you have 4 sources with weights `20`, `10`, `10`, and `10`, the first source counts as much as two sources. In another example, if 9 out of 10 sources have a weight of `100` and the last source has a weight of `1`, the last source won't affect the trustworthy group selection with groupPercentage set to 90%, but it will still be included in the group and participate in calculating the final rate.
+
+
+```json5
+{ // config.jsonc
+  "groupPercentage": 90, // The group must have weight at least of 90% sources
+  "currency_api": {
+    // ...
+    "weight": 20 // Set custom weight for Currency API
+  },
+  // ...
+}
+```
+
+Let's revisit the earlier illustration. The second and third groups have the same number of sources, so with the same default weights for every source it's unclear which group Currencyinfo could choose. To resolve this, let's assign some weights to each rate price:
+
+```mermaid
+flowchart TD
+    W2["Weight 20"] --> R2
+    W1["Weight 10"] --> R1
+    W3["Weight 50"] --> R3
+    W4["Weight 40"] --> R4
+    W5["Weight 10"] --> R5
+    W6["Weight 10"] --> R6
+    W7["Weight 20"] --> R7
+
+    R2[0.025] --> W8
+    R1[0.02] --> W8
+    R3[0.03] --> W9
+    R4[0.031] --> W9
+    R5[0.04] --> W10
+    R6[0.044] --> W10
+    R7[0.05] --> W10
+
+    R2 --> W9
+
+    W8["Group Weight 30 (16%)"]
+    W9["Group Weight 110 (61%)"]
+    W10["Group Weight 40 (22%)"]
+
+    W11["Total weight: 180 (100%)"]
+
+    W8 --> W11 
+    W9 --> W11 
+    W10 --> W11 
+
+    classDef green fill:#9EE09E,stroke:#4CAF50,color:#000000
+    classDef orange fill:#ffdccd,stroke:#f48f36,color:#000000
+    classDef red fill:#ffcdea,stroke:#f43685,color:#000000
+    classDef brightGreen fill:#cdffd4,stroke:#a5f436,color:#000000
+    classDef white fill:#ffffff,stroke:#000000,color:#000000
+    classDef transparent fill:#00000000,stroke: #00000000
+
+    class W9 brightGreen
+    class R2,R3,R4 green
+    class W1,W2,W3,W4,W5,W6,W7 transparent
+    class W8,W10 red
+    class W11 white
+```
 
 #### Calculating the Final Rate
 
