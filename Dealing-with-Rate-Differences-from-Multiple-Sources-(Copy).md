@@ -83,7 +83,7 @@ flowchart TD
     W2["Weight 20"] --> R2
     W1["Weight 10"] --> R1
     W3["Weight 50"] --> R3
-    W4["Weight 40"] --> R4
+    W4["Weight 60"] --> R4
     W5["Weight 10"] --> R5
     W6["Weight 10"] --> R6
     W7["Weight 20"] --> R7
@@ -99,7 +99,7 @@ flowchart TD
     R2 --> W9
 
     W8["Group Weight 30 (16%)"]
-    W9["Group Weight 110 (61%)"]
+    W9["Group Weight 130 (65%)"]
     W10["Group Weight 40 (22%)"]
 
     W11["Total weight: 180 (100%)"]
