@@ -102,7 +102,7 @@ flowchart TD
     W9["Group Weight 130 (65%)"]
     W10["Group Weight 40 (22%)"]
 
-    W11["Total weight: 180 (100%)"]
+    W11["Total weight: 200 (100%)"]
 
     W8 --> W11 
     W9 --> W11 
