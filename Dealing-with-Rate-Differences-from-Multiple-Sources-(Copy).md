@@ -46,7 +46,7 @@ flowchart TD
 ```
 
 The example illustrates how prices are divided based on the `rateDifferencePercentThreshold`:
-1. Prices `0.02` and `0.025` are in the same group because their 22% difference is within the acceptable deviation. However, 0.02 and 0.03, with a 40% difference, cannot be in the same group together.
+1. Prices `0.02` and `0.025` are in the same group because their 22% difference is within the acceptable deviation. However, `0.02` and `0.03`, with a 40% difference, cannot be in the same group together.
 2. Since `0.025` and `0.03` have only an 18% difference, they can form a second group, which also includes `0.031` because its difference from `0.025` is within the threshold.
 3. The highest price in the second group (`0.031`) and the lowest in the third group (`0.04`) have a 25.35% difference, so the groups don't share a common price.
 
@@ -62,7 +62,7 @@ The `groupPercentage` parameter sets the percentage of sources needed in a group
 > [!TIP]
 > If you want Currencyinfo to notify you about _any_ singnificant changes, set `groupPercentage` to `100`.
 
-You can also use **_weights_** to prioritize certain sources over others. A weight is a relative value that shows how much influence a source has. For example, if you have 4 sources with weights `20`, `10`, `10`, and `10`, the first source counts as much as two sources. In another example, if 9 out of 10 sources have a weight of `100` and the last source has a weight of `1`, the last source won't affect the trustworthy group selection with groupPercentage set to 90%, but it will still be included in the group and participate in calculating the final rate.
+You can also use **_weights_** to prioritize certain sources over others. A weight is a relative value that shows how much influence a source has. For example, if you have 4 sources with weights `20`, `10`, `10`, and `10`, the first source counts as much as two sources. In another example, if 9 out of 10 sources have a weight of `100` and the last source has a weight of `1`, the last source won't affect the trustworthy group selection with `groupPercentage` set to 90%, but it will still be included in the group and participate in calculating the final rate.
 
 
 ```json5
