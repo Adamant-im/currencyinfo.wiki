@@ -15,7 +15,7 @@ You can edit your config file as follows to set the threshold to 30%:
 }
 ```
 
-For better understanding, take a look at the example where we get the made up rate prices from 7 different sources with `rateDifferencePercentThreshold` set to 25% (default value):
+For better understanding, take a look at the example where we get the made-up rate prices from 7 different sources with `rateDifferencePercentThreshold` set to 25% (default value):
 
 ```mermaid
 flowchart TD
@@ -55,19 +55,19 @@ The example illustrates how prices are divided based on the `rateDifferencePerce
 
 #### Choosing Authoritative Group
 
-After identifying significant price changes, you need to determine if the differing sources are important. For example, if you have 100 sources and one gives false or outdated data, you would usually ignore that source, even if its price differs significantly. This example results in two groups: one with 99 reliable sources and one with the single wrong source, making the first group represent 99% of the sources.
+After identifying significant price changes, you need to determine if the differing sources are important. For example, if you have 100 sources and one gives false or outdated data, you would usually ignore that source, even if its price differs significantly. This example results in two groups: one with 99 reliable sources and one with the wrong source, making the first group represent 99% of the sources.
 
 The `groupPercentage` parameter sets the percentage of sources needed in a group to consider it trustworthy. For instance, if you set `groupPercentage` to 90%, the group must include at least 90% of the available sources in order to save the rate.
 
 > [!TIP]
-> If you want Currencyinfo to notify you about _any_ singnificant changes, set `groupPercentage` to `100`.
+> If you want Currencyinfo to notify you about _any_ significant changes, set `groupPercentage` to `100`.
 
-You can also use **_weights_** to prioritize certain sources over others. A weight is a relative value that shows how much influence a source has. For example, if you have 4 sources with weights `20`, `10`, `10`, and `10`, the first source counts as much as two sources. In another example, if 9 out of 10 sources have a weight of `100` and the last source has a weight of `1`, the last source won't affect the trustworthy group selection with `groupPercentage` set to 90%, but it will still be included in the group and participate in calculating the final rate.
+You can also use **_weights_** to prioritize certain sources over others. A weight is a relative value that shows how much influence a source has. For example, if you have four sources with weights `20`, `10`, `10`, and `10`, the first source counts as much as two sources. In another example, if 9 out of 10 sources have a weight of `100` and the last source has a weight of `1`, the last source won't affect the trustworthy group selection with `groupPercentage` set to 90%, but it will still be included in the group and participate in calculating the final rate.
 
 
 ```json5
 { // config.jsonc
-  "groupPercentage": 90, // The group must have weight at least of 90% sources
+  "groupPercentage": 90, // The group must have a weight of at least 90% sources
   "currency_api": {
     // ...
     "weight": 20 // Set custom weight for Currency API
@@ -76,7 +76,7 @@ You can also use **_weights_** to prioritize certain sources over others. A weig
 }
 ```
 
-Let's revisit the earlier illustration. The second and third groups have the same number of sources, so with the same default weights for every source it's unclear which group Currencyinfo could choose. To resolve this, let's assign some weights to each rate price:
+Let's revisit the earlier illustration. The second and third groups have the same number of sources, so with the same default weights for every source, it's unclear which group Currencyinfo should choose. To resolve this, let's assign some weights to each rate price:
 
 ```mermaid
 flowchart TD
@@ -124,15 +124,23 @@ flowchart TD
 
 #### Calculating the Final Rate
 
-  Once the authoritative group is determined, Currencyinfo applies the selected strategy (such as `avg`, `min`, or `max`) exclusively to the rates within that group.
+When multiple sources return different but close rates, we still have to decide which one to save. Currencyinfo applies the selected strategy exclusively to the rates within the selected group. You can set strategy to one of the options to determine the merge strategy:
 
-Example with custom weights and `avg` strategy:
+| Option     | Description                                                            |
+|------------|------------------------------------------------------------------------|
+| `avg`      | Saves the _average_ price from all the available sources.                |
+| `min`      | Saves the _minimal_ price from the available sources.                    |
+| `max`      | Opposite to `min`. Saves the _maximum_ price from the available sources. |
+| `priority` | Saves the price from a higher source in the `priorities` list.           |
+| `weight`   | Saves the price from the source with the highest `weight` value.           |
+
+Example with custom weights and different strategies:
 
 ```mermaid
   flowchart TD
     C((ADM/USD))
-    C -->|"Coinmarketcap (Weight 50)"| D[0.02] --> Group2
-    C -->|"Coingecko (Weight 10)"| F[0.025] --> Group2
+    C -->|"Coinmarketcap (Weight 10)"| D[0.02] --> Group2
+    C -->|"Coingecko (Weight 50)"| F[0.025] --> Group2
     C -->|"CryptoCompare (Weight 20)"| E[0.03] --> Group1
 
     F --> Group1
@@ -147,8 +155,10 @@ Example with custom weights and `avg` strategy:
     L[0.03]
     end
 
-    G --> R(avg: 0.0225)
-    H --> R
+    Group2 --> R(avg: 0.0225)
+    Group2 --> O(max: 0.025)
+    Group2 --> O2(min: 0.02)
+    Group2 --> O3(weight: 0.02)
 
     classDef green fill:#9EE09E,stroke:#4CAF50,color:#000000
     classDef red fill:#FFCDD2,stroke:#F44336,color:#000000
@@ -156,34 +166,6 @@ Example with custom weights and `avg` strategy:
     class Group2 green
     class Group1 red
 ```
-
-## Configuration
-
-### Weighted Sources
-
-In Currencyinfo, weights play a crucial role in determining the most appropriate group of rates to consider to have accurate rates. Each rate source is assigned a weight, which influences the selection of the group that best represents the accurate rate for a given pair.
-
-For example, if we set higher weight for CurrencyApi, then Currencyinfo will prioritize groups containing its rates over others:
-
-```json5
-{ // config.jsonc
-  "currency_api": {
-    // ...
-    "weight": 20
-  }
-}
-```
-
-If you wish to select rates within the authoritative group based on their "weight", you can specify the strategy as follows:
-
-```json5
-{ // config.jsonc
-  "strategy": "weight"
-  // ...
-}
-```
-
-### Prioritized Sources
 
 If you want to use weights only for choosing the authoritative group and have a list of prioritized sources independently through `priorities`, you can use the `priority` strategy:
 
@@ -202,9 +184,11 @@ If you want to use weights only for choosing the authoritative group and have a 
 }
 ```
 
+If you use the configuration above for the previous example, then Currency would choose Coinmarketcap because even though it weighs less, it is higher in the `priorities` list.  
+
 ### Minimum number of sources
 
-To avoid situations where there are too few sources to determine the accuracy of the rate, specify `minSources` in your settings. E.g., if you don't want a pair to be saved unless it has been fetched from at least 3 different sources and does not significantly differ between them:
+To avoid situations where there are too few sources to determine the accuracy of the rate, specify `minSources` in your settings. For example, if you don't want a pair to be saved unless it has been fetched from at least three different sources and does not significantly differ between them:
 
 ```json5
 { // config.jsonc
@@ -213,15 +197,6 @@ To avoid situations where there are too few sources to determine the accuracy of
 }
 ```
 
-### Merge strategy
 
-When multiple sources return different but close rates, we still have to decide which one to save. You can set `strategy` to one of the options to determinate merge strategy:
-
-| Option     | Description                                                            |
-|------------|------------------------------------------------------------------------|
-| `avg`      | Saves the _average_ price from all the available sources.                |
-| `min`      | Saves the _minimal_ price from the available sources.                    |
-| `max`      | Opposite to `min`. Saves the _maximum_ price from the available sources. |
-| `priority` | Saves the price from higher source in the `priorities` list.           |
-| `weight`   | Saves the price from the source with highest `weight` value.           |
-
+> [!WARNING]
+> If a rate is configured to be fetched from fewer sources than the minSources setting, it will only be saved if all those sources successfully return information about the coin. Currencyinfo will warn about such coins in the logs.
