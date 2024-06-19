@@ -200,3 +200,37 @@ To avoid situations where there are too few sources to determine the accuracy of
 
 > [!WARNING]
 > If a rate is configured to be fetched from fewer sources than the minSources setting, it will only be saved if all those sources successfully return information about the coin. Currencyinfo will warn about such coins in the logs.
+
+## Example
+
+### Use case
+
+A user wants to configure Currencyinfo to display the most competitive rate available. The rate should not be updated if there is more than a 30% difference between prices from different sources. However, if this 30% difference is detected, it can be accepted if it is from a source with low trust due to slower update times. Additionally, the rate should only be saved if fetched from all three sources.
+
+### Configuration
+
+```jsonc
+{
+  "rateDifferencePercentThreshold": 30,
+  "minSources": 3,
+  "strategy": "min",
+  "groupPercentage": 90,
+  "SlowAPI": {
+    // ...
+    "weight": 5
+  },
+  "FastAPI1": {
+    // ...
+    "weight": 100
+  },
+  "FastAPI2": {
+    // ...
+    "weight": 100
+  }
+}
+```
+
+- `rateDifferencePercentThreshold` -  `30` - The maximum acceptable difference between trusted sources.
+- `groupPercentage` - `90` - The authoritative group must have a weight of 90% of the total weight of all available sources. This means the group can only be authoritative if it contains both FastAPI1 and FastAPI2.
+- `strategy` - `min` - Save the minimal rate from the authoritative group.
+- `minSources` - `3` - The rate should only be saved if it is fetched from all three sources.
