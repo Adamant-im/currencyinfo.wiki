@@ -3,6 +3,8 @@
 
 [API Documentation](./API-specification)
 
+[Saved rates format](./Saved-rates-format)
+
 Configuration
 
 - [Notifications](./Notifications)
