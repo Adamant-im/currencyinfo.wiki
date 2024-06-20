@@ -1,5 +1,5 @@
 > [!TIP]
-> See the [Migration Guide](../Home#migration-from-v3) if you are migrating from the Info Service v3 for a rapid start.
+> See the [Migration Guide](./Home#migration-from-v3) if you are migrating from the Info Service v3 for a rapid start.
 
 There are 3 ways to install Currencyinfo depending on your needs:
 
