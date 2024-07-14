@@ -1,3 +1,85 @@
+## `/status`
+
+Returns status of the app including next update.
+
+
+- **Request**
+
+  ```
+  http://ip:port/status
+  ```
+
+  _No parameters._
+
+- **Response**
+
+  ```ts
+  {
+    success: boolean,
+    // Unix timestamp of the server time in ms
+    date: number,
+    // Whether Currencyinfo has fetched its first rates
+    ready: boolean,
+    // Whether Currencyinfo is updating the rates right now
+    updating: boolean,
+    // Unix timestamp in ms of the next update or the current one when updating
+    next_update: number,
+    // Unix timestamp of the last update in ms or `null` before the first rates have been fetched
+    last_updated: number | null,
+    // Currencyinfo version in `x.y.z` format
+    version: string
+  }
+  ```
+
+- **Examples**
+
+  ```
+  http://localhost:36668/status
+  ```
+
+  Response of the endpoint when Currencyinfo hasn't fetched its first rates:
+
+  ```jsonc
+  {
+    "success": true,
+    "date": 1720929107999,
+    "ready": false,
+    "updating": true,
+    "next_update": 1720929107763,
+    "last_updated": null,
+    "version": "4.0.0"
+  }
+  ```
+
+  Retrieved status information after Currencyinfo has been initialized:
+
+  ```jsonc
+  {
+    "success": true,
+    "date": 1720928929287,
+    "ready": true,
+    "updating": false,
+    "next_update": 1720929503829,
+    "last_updated": 1720928903829,
+    "version": "4.0.0"
+  }
+  ```
+
+  Status if Currencyinfo is currently updating the rates:
+  
+  ```jsonc
+  {
+    "success": true,
+    "date": 1720929504829,
+    "ready": true,
+    "updating": true,
+    "next_update": 1720929503829,
+    "last_updated": 1720928903829,
+    "version": "4.0.0"
+  }
+  ```
+
+
 ## `/get`
 
 Allows to fetch the latest available rates: all of them, or the specific ones.
@@ -15,8 +97,8 @@ Allows to fetch the latest available rates: all of them, or the specific ones.
   ```ts
   {
     success: boolean,
-    date: number, // Unix timestamp of the server time in seconds
-    last_updated: number, // Unix timestamp of the last tickers update
+    date: number, // Unix timestamp of the server time in ms
+    last_updated: number, // Unix timestamp of the last tickers update in ms
     version: string, // InfoService version
     result: {
       PAIR1: number,
@@ -97,7 +179,7 @@ Retrieves historical rates from the database.
   {
     success: boolean,
     date: number, // Unix timestamp of the server time in ms
-    last_updated: number, // Unix timestamp of the last tickers update
+    last_updated: number, // Unix timestamp of the last tickers update in ms
     version: string, // InfoService version
     result: [
       {
