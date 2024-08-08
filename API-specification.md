@@ -2,7 +2,6 @@
 
 Returns status of the app including next update.
 
-
 - **Request**
 
   ```
@@ -31,7 +30,8 @@ Returns status of the app including next update.
   }
   ```
 
-- **Examples**
+- <details>
+  <summary><b>Examples</b></summary>
 
   ```
   http://localhost:36668/status
@@ -66,7 +66,7 @@ Returns status of the app including next update.
   ```
 
   Status if Currencyinfo is currently updating the rates:
-  
+
   ```jsonc
   {
     "success": true,
@@ -79,6 +79,7 @@ Returns status of the app including next update.
   }
   ```
 
+  </details>
 
 ## `/get`
 
@@ -108,7 +109,8 @@ Allows to fetch the latest available rates: all of them, or the specific ones.
   }
   ```
 
-- **Examples**
+- <details>
+  <summary><b>Examples</b></summary>
 
   To get all latest available tickers for ADM and CNY:
 
@@ -128,8 +130,8 @@ Allows to fetch the latest available rates: all of them, or the specific ones.
       "CNY/RUB": 9.8435,
       // ...
       "USD/CNY": 6.69154772,
-      "BTC/CNY": 25792.65683239,
-    },
+      "BTC/CNY": 25792.65683239
+    }
   }
   ```
 
@@ -150,10 +152,12 @@ Allows to fetch the latest available rates: all of them, or the specific ones.
       "RUB/USD": 0.01518182,
       // ...
       "AT/ETH": 0.00002025,
-      "TUSD/ETH": 0.00761325,
-    },
+      "TUSD/ETH": 0.00761325
+    }
   }
   ```
+
+  </details>
 
 ## `/getHistory`
 
@@ -197,7 +201,8 @@ Retrieves historical rates from the database.
 
   Where `results` array includes all of requested historical data. Field `_id` is internal database's document identifier.
 
-- **Examples**
+- <details>
+  <summary><b>Examples</b></summary>
 
   To get rates for ADM token nearest to `1557525409` timestamp:
 
@@ -221,11 +226,11 @@ Retrieves historical rates from the database.
           "ADM/CNY": 0.20478986,
           "ADM/JPY": 3.32195872,
           "ADM/BTC": 0.00000478,
-          "ADM/ETH": 0.00017551,
+          "ADM/ETH": 0.00017551
         },
-        "date": 1557521811231,
-      },
-    ],
+        "date": 1557521811231
+      }
+    ]
   }
   ```
 
@@ -249,10 +254,10 @@ Retrieves historical rates from the database.
           "RUB/USD": 0.0153543,
           "EUR/RUB": 72.9536,
           "USD/EUR": 0.89273662,
-          "GBR/RUB": 84.8135,
+          "GBR/RUB": 84.8135
           // ...
         },
-        "date": 1557532610294,
+        "date": 1557532610294
       },
       {
         "_id": "5cd7299fff5980058cebdced",
@@ -261,11 +266,13 @@ Retrieves historical rates from the database.
           "RUB/USD": 0.0153543,
           "EUR/RUB": 72.9536,
           "USD/EUR": 0.89273662,
-          "GBR/RUB": 84.8135,
+          "GBR/RUB": 84.8135
           // ...
         },
-        "date": 1557529010543,
-      },
-    ],
+        "date": 1557529010543
+      }
+    ]
   }
   ```
+
+  </details>
