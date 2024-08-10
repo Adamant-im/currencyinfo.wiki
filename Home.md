@@ -14,6 +14,9 @@ Configuration
 
 <h2>Migration from v4.0.0</h2>
 
+> [!NOTE]
+> Those changes are NOT breaking. The result of all the endpoints remain the same, including values of `_id` in the `/getHistory` endpoint.
+
 Starting from v4.1.0, Currencyinfo uses a different internal database structure. To migrate the database from a previous version, use the `migrate-db` script and specify the MongoDB URL along with the name of the database you wish to migrate. For example, to migrate the database named `tickersdb`, you would run:
 
 ```
