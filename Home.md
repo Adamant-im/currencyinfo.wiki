@@ -12,6 +12,14 @@ Configuration
 
 [Contributing](https://github.com/Adamant-im/currencyinfo/blob/master/.github/CONTRIBUTING.md)
 
+<h2>Migration from v4.0.0</h2>
+
+Starting from v4.1.0, Currencyinfo uses a different internal database structure. To migrate the database from a previous version, use the `migrate-db` script and specify the MongoDB URL along with the name of the database you wish to migrate. For example, to migrate the database named `tickersdb`, you would run:
+
+```
+pnpm run migrate-db mongodb://localhost:27017/tickersdb
+``` 
+
 <h2>Migration from v3.x.x</h2>
 
 If you want to update the info service from the previous version, you must [install it from scratch](./Installation).
