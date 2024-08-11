@@ -38,10 +38,12 @@ With the added base coins, the response will include rates for each one:
 
 To standardize coin symbols across different sources, use the `mappings` property in the configuration:
 
-```
-"mappings": {
-  "CWIF": "$CWIF"
-},
+```jsonc
+{
+  "mappings": {
+    "CWIF": "$CWIF"
+  }
+}
 ```
 
 The example above will replace every occurrence of the CWIF coin name with $CWIF.
