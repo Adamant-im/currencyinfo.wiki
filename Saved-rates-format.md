@@ -1,4 +1,4 @@
-Currencyinfo saves all the rates in the following format: `coin/$base_coin`. The default base coin is USD:
+Currencyinfo stores all rates in the format coin/base_coin, with `USD` as the default base coin:
 
 ```jsonc
 {
@@ -10,13 +10,15 @@ Currencyinfo saves all the rates in the following format: `coin/$base_coin`. The
 }
 ```
 
-If you want to add base coins to return rates against, you can add them in `base_coins`:
+By default, USD is the only base coin. To include additional base coins for rate comparisons, specify them in `base_coins`:
 
 ```jsonc
 {
-  "base_coins": ["RUB", "EUR", "CNY", "JPY", "BTC", "ETH", "KRW"]
+  "base_coins": ["RUB", "EUR", "CNY", "JPY", "BTC"]
 }
 ```
+
+With the added base coins, the response will include rates for each one:
 
 ```jsonc
 {
@@ -27,7 +29,19 @@ If you want to add base coins to return rates against, you can add them in `base
     "ADM/RUB": 2.674591920068,
     "ADM/EUR": 0.032255798757,
     "ADM/CNY": 0.003913401543,
-    "ADM/JPY": 0.000150332242
+    "ADM/BTC": 0.000001503322
   }
 }
 ```
+
+## Mapping
+
+To standardize coin symbols across different sources, use the `mappings` property in the configuration:
+
+```
+"mappings": {
+  "CWIF": "$CWIF"
+},
+```
+
+The example above will replace every occurrence of the CWIF coin name with $CWIF.
