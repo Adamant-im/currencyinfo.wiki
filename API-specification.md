@@ -164,7 +164,7 @@ Allows to fetch the latest available rates: all of them, or the specific ones.
 
 ## `/getHistory`
 
-Retrieves historical rates from the database.
+Retrieves historical rates from the database. The result is simply snapshots of responses from the `/get` endpoint.
 
 - **Request**
 
