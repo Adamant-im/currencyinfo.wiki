@@ -9,6 +9,7 @@ Configuration
 
 - [Notifications](./Notifications)
 - [Dealing with Rate Differences from Multiple Sources](./Dealing-with-Rate-Differences-from-Multiple-Sources)
+- [Rate Life Time](./Rate-life-time)
 
 [Contributing](https://github.com/Adamant-im/currencyinfo/blob/master/.github/CONTRIBUTING.md)
 
