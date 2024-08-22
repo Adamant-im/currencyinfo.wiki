@@ -5,7 +5,7 @@ Returns status of the app including next update.
 - **Request**
 
   ```
-  http://ip:port/status
+  GET http://ip:port/status
   ```
 
   _No parameters._
@@ -88,10 +88,13 @@ Allows to fetch the latest available rates: all of them, or the specific ones.
 - **Request**
 
   ```
-  http://ip:port/get[?coin=list]
+  GET http://ip:port/get
   ```
 
-  `coin` — optional parameter, allowing to provide only specific tickers list, comma-separated.
+  Parameters: 
+
+  - `coin` — optional parameter, allowing to provide only specific tickers list, comma-separated.
+  - `rateLiftime` — overrides `rateLifetime` from the config for the request. _Optional._
 
 - **Response**
 
