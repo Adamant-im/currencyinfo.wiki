@@ -1,85 +1,19 @@
-Currencyinfo can be optionally configured to send notifications for different platforms, find details on them within this section.
+# Notifications — moved
 
-- [ADAMANT](#adamant)
-- [Slack](#slack)
-- [Discord](#discord)
+> [!IMPORTANT]
+> This page is **deprecated** and no longer updated. The maintained documentation is at **<https://currencyinfo.docs.adamant.im/guide/notifications>**.
 
-<h2>ADAMANT</h2>
+- [Slack](https://currencyinfo.docs.adamant.im/guide/notifications#slack)
+- [Discord](https://currencyinfo.docs.adamant.im/guide/notifications#discord)
+- [ADAMANT Messenger](https://currencyinfo.docs.adamant.im/guide/notifications#adamant-messenger)
 
-<h3>Create an account</h3>
+## What changed since this page was written
 
-To send notifications to your ADAMANT address, you first need to create a new account for the bot. Simply generate a new passphrase at [adm.im](https://adm.im) or use the [adamant-console](https://github.com/adamant-im/adamant-console) through the terminal for advanced users.
+> [!CAUTION]
+> The examples on this page were **secret-shaped**: they used a realistic 12-word passphrase and plausible webhook URLs. Every example credential in the new documentation is unmistakably synthetic and will not authenticate anywhere.
+>
+> If you ever copied a credential from a wiki page, an issue, or a pull request into a live configuration, rotate it.
 
-<p align="center">
-  <img width="600" src="https://github.com/Adamant-im/currencyinfo/assets/30230027/cdbce5e8-f9fc-41d1-aea2-217e927bac9b">
-</p>
-
-Make sure you have enough ADM to send messages on the new account. You can get a little bit for free [here](https://adamant.im/free-adm-tokens/).
-
-<h3>Configure</h3>
-
-Copy the passphrase from the account that will send notifications and paste it into the `adamantPassphrase` field. Then, list the addresses of the accounts that will receive notifications, separated by commas, and put them in the `adamant` field.
-
-Example:
-
-```json
-  "notify": {
-    "adamantPassphrase": "ramp weather glance salute regret knife seven major grace sudden shop change",
-    "adamant": [
-      "U12345678901234567890"
-    ]
-  }
-``` 
-
-<h2>Slack</h2>
-
-<h3>Create an app</h3>
-
-First, create a new [Slack app](https://api.slack.com/apps?new_app=1).
-
-- Navigate to **Features** ➔ **Incoming Webhooks** in the sidebar.
-- Activate Incoming Webhooks.
-- Click "Add New Webhook to Workspace" and choose a channel to post your notifications.
-
-<p align="center">
-  <img width="700" src="https://github.com/Adamant-im/currencyinfo/assets/30230027/820bc3a5-2204-4b03-99f9-eea6d3504ab7">
-</p>
-
-<h3>Configure</h3>
-
-Paste the Webhook URL you just created into `slack` field inside `notify` object:
-
-```json
-  "notify": {
-    "slack": [
-      "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX"
-    ]
-  }
-```
-
-<h2>Discord</h2>
-
-<h3>Create webhook</h3>
-
-First, open your Discord server.
-
-- Navigate to the **Server Settings** ➔ **Integrations** tab.
-- Click on **Webhooks** and then click on **New Webhook**.
-- Press on the created hook and choose channel to post your notifications.
-- Click **Copy Webhook URL**
-
-<p align="center">
-  <img width="600" src="https://github.com/Adamant-im/currencyinfo/assets/30230027/8a19d89a-0dab-4f44-a4bc-8a1cf74529a7">
-</p>
-
-<h3>Configure</h3>
-
-Add the Webhook URL you copied into `discord` field inside `notify` object:
-
-```json
-  "notify": {
-    "discord": [
-      "https://discord.com/api/webhooks/123456789012345678/aBCdeFg9h0iJKl1-_mNoPqRST2uvwXYZ3ab4cDefgH5ijklmnOPQrsTuvWxYZaBC-de_"
-    ]
-  }
-```
+- Slack and Discord webhook URLs and ADAMANT addresses are **validated at startup**, so a malformed entry fails the configuration instead of failing silently at the first alert
+- The shipped `notify.adamantPassphrase` placeholder is recognised as a placeholder and treated as **no passphrase at all**, so listing ADAMANT addresses without replacing it fails loudly at startup
+- The new page documents which conditions actually trigger a notification, and how to reduce the volume when a channel is noisy

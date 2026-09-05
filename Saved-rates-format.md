@@ -1,49 +1,15 @@
-Currencyinfo stores all rates in the format coin/base_coin, with `USD` as the default base coin:
+# Saved rates format — moved
 
-```jsonc
-{
-  "success": true,
-  "date": 1718834935308,
-  "result": {
-    "ADM/USD": 0.03006385
-  }
-}
-```
+> [!IMPORTANT]
+> This page is **deprecated** and no longer updated. The maintained documentation is at **<https://currencyinfo.docs.adamant.im/guide/history>**.
 
-By default, USD is the only base coin. To include additional base coins for rate comparisons, specify them in `base_coins`:
+- [Rate history](https://currencyinfo.docs.adamant.im/guide/history) — what a snapshot contains, the MongoDB collections and indexes, retention, and reading the collections directly
+- [Pair direction](https://currencyinfo.docs.adamant.im/guide/rate-calculation#pair-direction) — `BASE/QUOTE` semantics
+- [Base coins and triangulation](https://currencyinfo.docs.adamant.im/guide/rate-calculation#base-coins-and-triangulation) — how cross-rates are derived
+- [Symbol mappings](https://currencyinfo.docs.adamant.im/guide/rate-calculation#symbol-mappings) — the `mappings` option
 
-```jsonc
-{
-  "base_coins": ["RUB", "EUR", "CNY", "JPY", "BTC"]
-}
-```
+## What changed since this page was written
 
-With the added base coins, the response will include rates for each one:
-
-```jsonc
-{
-  "success": true,
-  "date": 1718836186142,
-  "result": {
-    "ADM/USD": 0.03003,
-    "ADM/RUB": 2.674591920068,
-    "ADM/EUR": 0.032255798757,
-    "ADM/CNY": 0.003913401543,
-    "ADM/BTC": 0.000001503322
-  }
-}
-```
-
-## Mapping
-
-To standardize coin symbols across different sources, use the `mappings` property in the configuration:
-
-```jsonc
-{
-  "mappings": {
-    "CWIF": "$CWIF"
-  }
-}
-```
-
-The example above will replace every occurrence of the CWIF coin name with $CWIF.
+- This page said USD is the only base coin by default. The shipped `config.default.jsonc` configures **seven**: `USD`, `RUB`, `EUR`, `CNY`, `JPY`, `BTC`, and `ETH`
+- The new documentation explains that a snapshot is **every pair considered current**, not only the pairs quoted in that cycle
+- Storage layout, index design, and retention guidance are documented, none of which this page covered

@@ -1,40 +1,33 @@
+# This wiki has moved
 
-[Installation](./Installation)
+> [!IMPORTANT]
+> The Currencyinfo wiki is **deprecated** and is no longer updated. The maintained documentation lives at **<https://currencyinfo.docs.adamant.im>**.
+>
+> It is version-controlled in the [`docs/`](https://github.com/Adamant-im/currencyinfo/tree/master/docs) directory of the repository, so it is reviewed with the code it documents and corrected in the same pull request.
 
-[API Documentation](./API-specification)
+This page is kept so that existing links keep working.
 
-[Saved rates format](./Saved-rates-format)
+## Where everything went
 
-Configuration
+| You were looking for | Go to |
+| --- | --- |
+| Installation | [Installation](https://currencyinfo.docs.adamant.im/guide/installation) and [Quick start with Docker](https://currencyinfo.docs.adamant.im/guide/quick-start) |
+| API documentation | [REST API reference](https://currencyinfo.docs.adamant.im/reference/api) |
+| Saved rates format | [Rate history](https://currencyinfo.docs.adamant.im/guide/history) |
+| Notifications | [Notifications](https://currencyinfo.docs.adamant.im/guide/notifications) |
+| Dealing with rate differences | [Rate calculation](https://currencyinfo.docs.adamant.im/guide/rate-calculation) |
+| Rate life time | [Freshness](https://currencyinfo.docs.adamant.im/guide/rate-calculation#freshness-ratelifetime) |
+| Contributing | [Contributing](https://currencyinfo.docs.adamant.im/project/contributing) |
+| Migration from v4.0.0 or v3.x.x | [Upgrade and rollback](https://currencyinfo.docs.adamant.im/guide/upgrading) |
+| Every configuration option | [Configuration reference](https://currencyinfo.docs.adamant.im/reference/configuration) |
+| Rate sources, quotas, and terms | [Rate sources](https://currencyinfo.docs.adamant.im/reference/sources/) |
 
-- [Notifications](./Notifications)
-- [Dealing with Rate Differences from Multiple Sources](./Dealing-with-Rate-Differences-from-Multiple-Sources)
-- [Rate Life Time](./Rate-life-time)
+The complete mapping, including what was corrected during the migration, is published at [Documentation map](https://currencyinfo.docs.adamant.im/project/documentation-map).
 
-[Contributing](https://github.com/Adamant-im/currencyinfo/blob/master/.github/CONTRIBUTING.md)
+## Other project links
 
-<h2>Migration from v4.0.0</h2>
-
-> [!NOTE]
-> Those changes are NOT breaking. The result of all the endpoints remain the same, including values of `_id` in the `getHistory` endpoint.
-
-Starting from v4.1.0, Currencyinfo uses a different internal database structure. To migrate the database from a previous version, use the `migrate-db` script and specify the MongoDB URL along with the name of the database you wish to migrate. For example, to migrate the database named `tickersdb`, you would run:
-
-```
-pnpm run migrate-db mongodb://localhost:27017/tickersdb
-``` 
-
-<h2>Migration from v3.x.x</h2>
-
-If you want to update the info service from the previous version, you must [install it from scratch](./Installation).
-
-You can use the migration script to help migrate the configuration file from v3. Place your old config file in the root of the app and run the following command from the root directory of the app:
-
-```
-pnpm run migrate ./config.json
-```
-
-This command will create the `config.jsonc` file in the same directory with the migrated properties.
-
-> [!WARNING]
-> Note any warnings when using the script to ensure everything works correctly.
+- Landing page: <https://currencyinfo.dev>
+- Source code: <https://github.com/Adamant-im/currencyinfo>
+- Releases: <https://github.com/Adamant-im/currencyinfo/releases>
+- Container image: <https://github.com/Adamant-im/currencyinfo/pkgs/container/currencyinfo>
+- Issues: <https://github.com/Adamant-im/currencyinfo/issues>
